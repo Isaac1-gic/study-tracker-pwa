@@ -19,15 +19,16 @@ import {
     off
 } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-database.js";
 
+// For Firebase JS SDK v7.20.0 and later, measurementId is optional
 const firebaseConfig = {
-    apiKey: "AIzaSyD1CmCEhsvyKoTrwnuMtJqu9JkiMvJterk",
-    authDomain: "msce-g-studies-tracker-baa6f.firebaseapp.com",
-    databaseURL: "https://msce-g-studies-tracker-baa6f-default-rtdb.europe-west1.firebasedatabase.app",
-    projectId: "msce-g-studies-tracker-baa6f",
-    storageBucket: "msce-g-studies-tracker-baa6f.firebasestorage.app",
-    messagingSenderId: "1082032866052",
-    appId: "1:1082032866052:web:212d976ac9663306c70651",
-    measurementId: "G-0VTT4D856F"
+  apiKey: "AIzaSyBlVqtQ_DrUi45D6VeqUiGgirRqg5QrllE",
+  authDomain: "ailab-476402.firebaseapp.com",
+  databaseURL: "https://ailab-476402-default-rtdb.europe-west1.firebasedatabase.app",
+  projectId: "ailab-476402",
+  storageBucket: "ailab-476402.firebasestorage.app",
+  messagingSenderId: "1017848641533",
+  appId: "1:1017848641533:web:badf17af52339fdbc3cb94",
+  measurementId: "G-GH51MRG3PT"
 };
 
 const firebaseApp = initializeApp(firebaseConfig);
