@@ -99,6 +99,8 @@ let subjectnames = {};
 let pathLink = labChatsData.chats;
 let timeStamp = Date.now();
 let SPACE_TIME = 5000;
+let CHAT_POLLING_INTERVAL = 500
+let tempPost = {types : []}
 let deferredInstallPrompt = null;
 let installAsked = false;
 let NextMsg = 0;
@@ -752,12 +754,15 @@ async function chatPrompt(text, kind) {
     else {
         try {
             if (!isGroupChatAvailable()) return;
-            const messageData = {
-                chatId: Date.now(),
-                senderId: userStudyData.userInfo[0].username,
-                prompt: text,
-                timeStamp: typeof timeStamp !== 'undefined' ? timeStamp : Date.now()
-            };
+            
+            tempPost['chatId'] = Date.now()
+			tempPost['senderId'] = userData.userInfo[0].username
+			tempPost['userkey'] = userkey
+			tempPost['imgUrl'] = userData.userInfo[0]['profile-img-preview'] || '/img/mgyG.jpg'
+			tempPost['prompt'] = text
+			tempPost.types.push('textMsg')
+
+            const messageData = tempPost;
             await groupChat.send(messageData);
         }
         catch (error) {
@@ -1011,6 +1016,7 @@ function drawNetworkChart(canvasId, data) {
         drawNode(cPositions[i], cR, '#f59e0b', label, false);
     });
 }
+
 async function switchTab(tabName) {
     try {
         if (!keyTrust())
@@ -1059,6 +1065,7 @@ async function switchTab(tabName) {
     catch {
     }
 }
+
 function Timetable() {
     const rowscontainer = [
         document.getElementById('Monday'), document.getElementById('Tuesday'),
