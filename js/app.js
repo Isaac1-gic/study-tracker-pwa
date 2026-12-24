@@ -534,6 +534,7 @@ function AIchatbox() {
         chatContainer.appendChild(sessionDiv);
     });
 }
+
 async function promptSwitch(kind = String) {
     const textarea = document.getElementById('textprompt-' + kind);
     const sendButton = document.getElementById('send-button-' + kind);
@@ -547,17 +548,17 @@ async function promptSwitch(kind = String) {
     modeButton.addEventListener('click', (e) => {
         e.stopPropagation();
         modeDropdown.style.display = 'block';
-    });
+    },{once:true});
     // Select mode
     modeDropdown.querySelectorAll('[data-mode]').forEach(el => {
         el.addEventListener('click', () => {
             const m = el.getAttribute('data-mode');
             currentModeDisplay.textContent = m;
             modeDropdown.style.display = 'none';
-        });
+        },{once:true});
     });
     // Close dropdown on outside click
-    document.getElementById("prompt-container-ai").addEventListener('click', () => modeDropdown.style.display = 'none');
+    document.getElementById("prompt-container-ai").addEventListener('click', () => {modeDropdown.style.display = 'none'},{once:true});
     // --- 1. Textarea Auto-Resize and Send Button Toggle ---
     // Function to resize the textarea height dynamically
     const resizeTextarea = () => {
@@ -590,7 +591,7 @@ async function promptSwitch(kind = String) {
         e.stopPropagation(); // Prevent the document listener from immediately closing it
         const isVisible = modeDropdown.classList.toggle('opacity-0');
         modeDropdown.classList.toggle('pointer-events-none');
-    });
+    },{once:true});
     // Handle mode selection from dropdown
     modeDropdown.addEventListener('click', (e) => {
         const modeElement = e.target;
@@ -610,11 +611,11 @@ async function promptSwitch(kind = String) {
                 quizMaker();
             }
         }
-    });
+    },{once:true});
     // Close dropdown when clicking anywhere else
     document.addEventListener('click', () => {
         modeDropdown.classList.add('opacity-0', 'pointer-events-none');
-    });
+    },{once:true});
     // --- 3. Action Handlers (Example) ---
     sendButton.addEventListener('click', async () => {
         const promptText = textarea.value.trim();
@@ -642,7 +643,7 @@ async function promptSwitch(kind = String) {
             }
             resizeTextarea();
         }
-    });
+    },{once:true});
     textarea.addEventListener('keydown', (e) => {
         if (e.key === 'Enter' && !e.shiftKey) {
             e.preventDefault();
@@ -652,6 +653,7 @@ async function promptSwitch(kind = String) {
     // Initial resize/check on load
     resizeTextarea();
 }
+
 function showMessage(message, type, time) {
     let messageWindow = document.getElementById('message');
     let duration = (time && time !== 'static') ? time * 1000 : 3000;
