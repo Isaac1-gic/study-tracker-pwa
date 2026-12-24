@@ -149,7 +149,7 @@ const groupChat = new GroupChatService(realtimeDB);
 
 // Preferred entry point for new database features.
 window.realtimeDB = realtimeDB;
-
+window.groupChat = groupChat;
 // Backwards-compatible aliases for any older script that still uses the raw SDK.
 window.database = database;
 window.ref = ref;
