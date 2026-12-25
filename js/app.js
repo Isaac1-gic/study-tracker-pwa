@@ -758,9 +758,9 @@ async function chatPrompt(text, kind) {
             if (!isGroupChatAvailable()) return;
             
             tempPost['chatId'] = Date.now()
-			tempPost['senderId'] = userData.userInfo[0].username
-			tempPost['userkey'] = userkey
-			tempPost['imgUrl'] = userData.userInfo[0]['profile-img-preview'] || '/img/mgyG.jpg'
+			tempPost['senderId'] = userStudyData.userInfo[0].username
+			tempPost['userkey'] ='userkey'
+			tempPost['imgUrl'] = userStudyData.userInfo[0]['profile-img-preview'] || '/img/mgyG.jpg'
 			tempPost['prompt'] = text
 			tempPost.types.push('textMsg')
 
